@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>言外之意 · 高情商回复手账</title>
+<style>
+:root{
+  --bg:#fbf7f2; --surface:#fffdfa; --surface-2:#f7f0e8;
+  --ink:#2f2622; --muted:#77685f; --faint:#9d8d83;
+  --line:#eadfd4; --line-strong:#dccbbd;
+  --rose:#c26775; --rose-dark:#a34e5c; --rose-soft:#fbeef0;
+  --sage:#597968; --sage-soft:#edf4ef;
+  --gold:#b8894d; --gold-soft:#fbf3e6;
+  --shadow:0 10px 30px rgba(90,62,48,.07);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(251,238,240,.9),transparent 34%),
+                   radial-gradient(circle at 88% 4%,rgba(237,244,239,.8),transparent 30%);
+}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(194,103,117,.45);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 72px}
+
+/* Header */
+header{padding:34px 0 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{
+  width:52px;height:52px;border-radius:16px;flex:none;
+  background:linear-gradient(145deg,var(--rose),#d98a92);
+  color:#fff;display:grid;place-items:center;font-size:26px;
+  box-shadow:0 8px 18px rgba(194,103,117,.25);font-family:"Songti SC","STSong",Georgia,serif;
+}
+h1{margin:0;font-size:26px;letter-spacing:.02em;font-family:"Songti SC","STSong",Georgia,serif;font-weight:700}
+.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sage);
+  background:var(--sage-soft);border:1px solid #d6e5da;padding:5px 11px;border-radius:999px;
+}
+.badge.gold{color:#8c662f;background:var(--gold-soft);border-color:#eddcc0}
+.hero-note{max-width:300px;color:var(--muted);font-size:13px;text-align:right;line-height:1.6}
+.hero-note strong{color:var(--rose-dark);font-weight:600}
+
+/* Layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:22px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:24px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.card-title{margin:0;font-size:17px;font-weight:650;display:flex;align-items:center;gap:9px}
+.card-title .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);display:inline-block}
+.step-tag{font-size:12px;color:var(--faint);letter-spacing:.08em}
+
+/* Input */
+label.field-label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:600}
+textarea#msg{
+  width:100%;min-height:146px;resize:vertical;padding:15px 16px;
+  border:1.5px solid var(--line-strong);border-radius:14px;background:#fff;
+  font-size:16px;line-height:1.7;transition:border-color .2s,box-shadow .2s;
+}
+textarea#msg:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(194,103,117,.12);outline:none}
+textarea#msg::placeholder{color:#b5a79e}
+.input-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini-btn{
+  min-height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface-2);color:var(--muted);font-size:13px;display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.mini-btn:hover{background:#f1e6dc;color:var(--ink);border-color:#cfb8a7}
+.char-count{margin-left:auto;font-size:12px;color:var(--faint);align-self:center}
+
+.opt-group{margin-top:20px}
+.opt-title{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 9px;display:flex;align-items:center;gap:6px}
+.opt-title .hint{font-weight:400;color:var(--faint);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  min-height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--line-strong);
+  background:#fff;color:var(--ink);font-size:14px;transition:all .16s;
+}
+.chip:hover{border-color:var(--rose);color:var(--rose-dark)}
+.chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(194,103,117,.2)}
+.chip.sage[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);box-shadow:0 4px 12px rgba(89,121,104,.2)}
+
+.actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.primary-btn{
+  flex:1;min-width:180px;min-height:52px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--rose),#d87f8a);color:#fff;font-size:16px;font-weight:650;
+  letter-spacing:.02em;box-shadow:0 8px 20px rgba(194,103,117,.26);transition:transform .15s,box-shadow .15s;
+}
+.primary-btn:hover{transform:translateY(-1px);box-shadow:0 11px 24px rgba(194,103,117,.32)}
+.primary-btn:active{transform:translateY(0)}
+.secondary-btn{
+  min-height:52px;padding:0 20px;border:1px solid var(--line-strong);border-radius:14px;
+  background:var(--surface-2);color:var(--muted);font-size:14px;
+}
+.secondary-btn:hover{background:#f1e6dc;color:var(--ink)}
+
+/* Detect bar */
+.detect{
+  margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--sage-soft);
+  border:1px solid #d7e6dc;font-size:13px;color:#3f5d4e;display:flex;gap:8px;align-items:flex-start;
+}
+.detect .icon{flex:none;font-size:15px}
+.detect strong{font-weight:650}
+.detect.empty{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+
+/* Results */
+.empty-state{
+  min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:var(--faint);padding:20px;
+}
+.empty-state .quote{font-size:44px;font-family:"Songti SC",Georgia,serif;color:#e6d6ca;line-height:1}
+.empty-state h3{margin:14px 0 6px;color:var(--muted);font-size:17px;font-weight:600}
+.empty-state p{margin:0;font-size:13px;max-width:280px}
+.result-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{
+  font-size:12px;padding:5px 11px;border-radius:999px;background:var(--rose-soft);
+  color:var(--rose-dark);border:1px solid #f2d6dc;font-weight:600;
+}
+.tag.neutral{background:var(--surface-2);border-color:var(--line);color:var(--muted);font-weight:500}
+.tag.sage{background:var(--sage-soft);border-color:#d7e6dc;color:var(--sage)}
+.insight{
+  padding:14px 16px;border-radius:13px;background:var(--gold-soft);border:1px solid #efdfc6;
+  margin-bottom:16px;font-size:14px;color:#6d5431;
+}
+.insight .label{font-size:12px;font-weight:700;letter-spacing:.06em;color:#9d7238;display:block;margin-bottom:3px}
+.insight p{margin:0}
+
+.reply{
+  border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-bottom:12px;
+  background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.reply:hover{border-color:#e3c7ce;box-shadow:0 6px 18px rgba(90,62,48,.06)}
+.reply-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.reply-kind{font-size:12px;font-weight:700;color:var(--rose-dark);display:flex;align-items:center;gap:6px}
+.reply-kind .num{
+  width:21px;height:21px;border-radius:7px;background:var(--rose-soft);display:inline-grid;place-items:center;font-size:11px;
+}
+.reply-text{
+  margin:0 0 12px;font-size:16px;line-height:1.8;color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;
+}
+.reply-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copy-btn{
+  min-height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--rose);
+  background:var(--rose-soft);color:var(--rose-dark);font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.copy-btn:hover{background:var(--rose);color:#fff}
+.copy-btn.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.explain-btn{
+  min-height:36px;padding:0 11px;border-radius:9px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:13px;
+}
+.explain-btn:hover{color:var(--rose-dark);background:var(--surface-2)}
+.explain{
+  margin-top:11px;padding:11px 13px;border-radius:10px;background:var(--surface-2);
+  font-size:13px;color:var(--muted);line-height:1.65;border-top:1px dashed var(--line-strong);
+}
+.explain b{color:var(--ink)}
+.explain .warn{color:#a45d4a}
+.avoid{
+  margin-top:14px;padding:13px 15px;border-radius:12px;background:#fdf3f0;
+  border:1px solid #f4dcd4;font-size:13px;color:#8a5345;
+}
+.avoid strong{color:#a34e5c}
+
+/* Sections below */
+.section{margin-top:38px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{margin:0;font-size:21px;font-family:"Songti SC","STSong",Georgia,serif}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.examples{display:flex;flex-wrap:wrap;gap:9px}
+.ex-chip{
+  min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line-strong);
+  background:var(--surface);font-size:13px;color:var(--ink);text-align:left;max-width:100%;
+}
+.ex-chip:hover{border-color:var(--rose);background:var(--rose-soft);color:var(--rose-dark)}
+
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tip{padding:18px 19px;border-radius:15px;background:var(--surface);border:1px solid var(--line)}
+.tip .no{font-family:"Songti SC",Georgia,serif;font-size:22px;color:var(--rose);line-height:1;margin-bottom:8px}
+.tip h3{margin:0 0 6px;font-size:15px;font-weight:650}
+.tip p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+
+.history-list{display:flex;flex-direction:column;gap:8px}
+.hist-item{
+  display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);font-size:13px;
+}
+.hist-item .h-main{flex:1;min-width:0;cursor:pointer}
+.hist-item .h-quote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:600}
+.hist-item .h-meta{color:var(--faint);font-size:12px;margin-top:2px}
+.hist-del{min-height:36px;padding:0 10px;border:none;background:transparent;color:var(--faint);border-radius:8px}
+.hist-del:hover{background:#fdf0ee;color:var(--rose-dark)}
+.hist-empty{color:var(--faint);font-size:13px;padding:8px 0}
+.history-toolbar{display:flex;gap:8px;align-items:center}
+.history-toolbar button{min-height:36px;padding:0 12px;font-size:12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted)}
+.history-toolbar button:hover{border-color:var(--rose);color:var(--rose-dark)}
+
+footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;text-align:center}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#2f2622;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 截图上传 */
+.shot-zone{margin-top:18px}
+.shot-drop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:92px;padding:14px;border:1.5px dashed var(--line-strong);border-radius:14px;
+  background:var(--surface-2);text-align:center;cursor:pointer;transition:border-color .18s,background .18s;
+}
+.shot-drop:hover,.shot-drop.drag{border-color:var(--rose);background:var(--rose-soft)}
+.shot-drop .s-icon{font-size:24px;line-height:1}
+.shot-drop .s-title{font-size:14px;font-weight:650;color:var(--ink)}
+.shot-drop .s-sub{font-size:12px;color:var(--faint)}
+.shot-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.shot-item{position:relative;width:80px;height:80px;border-radius:12px;overflow:hidden;border:1px solid var(--line-strong);background:#fff;cursor:zoom-in}
+.shot-item img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-item .s-idx{position:absolute;left:5px;top:5px;background:rgba(47,38,34,.72);color:#fff;font-size:11px;border-radius:6px;padding:0 5px;line-height:18px}
+.shot-del{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(47,38,34,.72);color:#fff;font-size:12px;line-height:1;display:grid;place-items:center;padding:0}
+.shot-del:hover{background:var(--rose)}
+.shot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.shot-actions .mini-btn.primary{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
+.shot-actions .mini-btn.primary:hover{background:var(--rose-dark);color:#fff}
+.shot-guide{margin-top:10px;padding:13px 15px;border-radius:12px;background:var(--gold-soft);border:1px solid #efdfc6;font-size:13px;color:#6d5431;line-height:1.7}
+.shot-guide b{color:#8c662f}
+.shot-guide ol{margin:6px 0 10px;padding-left:18px}
+.shot-guide li{margin-bottom:4px}
+.shot-guide .guide-btn{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--gold);background:#fff;color:#8c662f;font-size:13px;font-weight:600}
+.shot-guide .guide-err{margin:0 0 10px;font-size:12px;color:#a0764a;word-break:break-all}
+.shot-guide .guide-btn:hover{background:var(--gold);color:#fff}
+
+/* 下一步怎么办 */
+.next-card{border:1px solid #e9d6c6;border-radius:15px;padding:16px 17px;margin-bottom:16px;background:linear-gradient(180deg,#fff9f4,#fffdfa)}
+.next-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.next-badge{font-size:15px;font-weight:700;color:var(--rose-dark);letter-spacing:.02em}
+.next-timing{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.next-judge{margin:0 0 4px;font-size:14px;line-height:1.75;color:var(--ink)}
+.next-judge b{color:var(--rose-dark)}
+.next-stage{margin:0 0 11px;font-size:13px;color:var(--muted)}
+.next-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.next-steps li{display:flex;gap:9px;font-size:14px;line-height:1.65;color:var(--ink)}
+.next-steps li .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--rose-soft);color:var(--rose-dark);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.next-dont{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:13px;color:#8a5345;line-height:1.7}
+.next-dont b{color:var(--rose-dark)}
+
+/* 大图预览 */
+.modal{position:fixed;inset:0;background:rgba(30,24,21,.8);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.modal[hidden]{display:none}
+.modal img{max-width:100%;max-height:86vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:18px}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-note{display:none}
+}
+@media(max-width:560px){
+  .wrap{padding:0 15px 54px}
+  header{padding:22px 0 16px}
+  h1{font-size:22px}
+  .brand-mark{width:44px;height:44px;font-size:22px}
+  .pad{padding:18px 16px}
+  .tips{grid-template-columns:1fr}
+  .primary-btn,.secondary-btn{flex:1 1 100%}
+  .detect{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">言</div>
+      <div>
+        <h1>言外之意 · 高情商回复手账</h1>
+        <p class="sub">把对方发来的话贴进来，帮你把话说得刚刚好</p>
+        <div class="badges">
+          <span class="badge">● 纯本地离线，聊天记录不上传</span>
+          <span class="badge gold">✦ 支持上传聊天截图 · 恋爱 / 暧昧 / 摩擦</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-note">不知道回什么的时候，<strong>先别急着回</strong>。<br>先看看这句话背后，TA 真正想要的是什么呀。</div>
+  </header>
+
+  <main class="grid">
+    <!-- 左：输入 -->
+    <section class="card pad" aria-labelledby="input-title">
+      <div class="card-head">
+        <h2 class="card-title" id="input-title"><span class="dot"></span>把对方的话贴到这里</h2>
+        <span class="step-tag">STEP 01</span>
+      </div>
+
+      <label class="field-label" for="msg">对方发来的消息</label>
+      <textarea id="msg" placeholder="例如：今天加班到九点，好累啊……&#10;或者：你最近是不是不太想理我？&#10;直接复制粘贴过来就好啦"></textarea>
+      <div class="input-tools">
+        <button class="mini-btn" id="pasteBtn" type="button">📋 从剪贴板粘贴</button>
+        <button class="mini-btn" id="clearBtn" type="button">✕ 清空</button>
+        <span class="char-count" id="charCount">0 字</span>
+      </div>
+
+      <div class="shot-zone" id="shotZone">
+        <input type="file" id="shotInput" accept="image/*" multiple hidden>
+        <div class="shot-drop" id="shotDrop" role="button" tabindex="0" aria-label="上传聊天截图">
+          <span class="s-icon" aria-hidden="true">🖼️</span>
+          <span class="s-title" id="shotTitle">上传聊天截图</span>
+          <span class="s-sub" id="shotSub">点这里选图 · 拖进来 · 或直接 Ctrl+V 粘贴截图</span>
+        </div>
+        <div class="shot-list" id="shotList" aria-live="polite"></div>
+        <div class="shot-actions" id="shotActions" hidden>
+          <button class="mini-btn primary" id="ocrBtn" type="button">🔍 一键读取截图文字</button>
+          <button class="mini-btn" id="shotClearBtn" type="button">清空截图</button>
+        </div>
+        <div class="shot-guide" id="shotGuide" hidden>
+          <b id="guideHead">这个浏览器暂时做不了离线中文识字</b>，别急，两条路都能走：
+          <ol>
+            <li><b>交给 Loomy 读图（推荐）</b>：复制下面这句话，回到对话里直接粘贴截图发出来，我读完图就告诉你下一步怎么办。</li>
+            <li><b>用系统提取文字</b>：微信里长按图片选「提取文字」，或用截图工具的文字识别，复制后粘到上面的输入框。</li>
+          </ol>
+          <p class="guide-err" id="guideErr" hidden></p>
+          <button class="guide-btn" id="copyAskBtn" type="button">📋 复制给 Loomy 的话</button>
+        </div>
+      </div>
+
+      <div class="detect" id="detectBar" aria-live="polite">
+        <span class="icon">✦</span>
+        <span id="detectText">输入后会自动识别这句话的场景和潜台词，再给你挑合适的说法～</span>
+      </div>
+
+      <div class="opt-group">
+        <p class="opt-title">你们现在的关系 <span class="hint">影响分寸感</span></p>
+        <div class="chips" id="stageChips" role="group" aria-label="关系阶段"></div>
+      </div>
+
+      <div class="opt-group">
+        <p class="opt-title">想要的语气 <span class="hint">可随时换着试</span></p>
+        <div class="chips" id="styleChips" role="group" aria-label="回复风格"></div>
+      </div>
+
+      <div class="opt-group">
+        <p class="opt-title">回复长度 <span class="hint">按聊天节奏选</span></p>
+        <div class="chips" id="lenChips" role="group" aria-label="回复长度"></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary-btn" id="genBtn" type="button">✨ 生成回复 + 下一步建议</button>
+        <button class="secondary-btn" id="rerollBtn" type="button">换一批</button>
+      </div>
+    </section>
+
+    <!-- 右：结果 -->
+    <section class="card pad" aria-labelledby="result-title" aria-live="polite">
+      <div class="card-head">
+        <h2 class="card-title" id="result-title"><span class="dot"></span>给你准备的回复</h2>
+        <span class="step-tag">STEP 02</span>
+      </div>
+      <div id="resultArea">
+        <div class="empty-state">
+          <div class="quote" aria-hidden="true">“</div>
+          <h3>先贴一句话或一张截图过来吧</h3>
+          <p>会给你 3 条不同侧重的候选：接住情绪、轻轻推进、留有余地，还会附上为什么这么回～</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 示例 -->
+  <section class="section" aria-labelledby="ex-title">
+    <div class="section-head">
+      <h2 id="ex-title">没思路？点一句试试看</h2>
+      <p>都是常见聊天场景，点一下就会填进输入框</p>
+    </div>
+    <div class="examples" id="examples"></div>
+  </section>
+
+  <!-- 恋爱经验小抄 -->
+  <section class="section" aria-labelledby="tips-title">
+    <div class="section-head">
+      <h2 id="tips-title">恋爱聊天的小抄</h2>
+      <p>回复技巧背后，其实都是让人觉得「被好好接住了」</p>
+    </div>
+    <div class="tips">
+      <div class="tip"><div class="no">01</div><h3>先接情绪，再答事实</h3><p>TA 说「好累」，要的不是「早点睡」，而是「原来你今天这么辛苦」。先共情，建议往后放。</p></div>
+      <div class="tip"><div class="no">02</div><h3>具体比笼统更动人</h3><p>把「多喝热水」换成「你上次说胃不太舒服，今天别喝冰的啦」，具体到细节才叫在意。</p></div>
+      <div class="tip"><div class="no">03</div><h3>别急着解释，先给安全感</h3><p>被质疑时先回应感受，再说明事实。急着自证清白，容易让对方觉得「你先否认我」。</p></div>
+      <div class="tip"><div class="no">04</div><h3>会留白，比秒回更有分寸</h3><p>不确定的时候，可以先把球轻轻抛回去，不必硬给承诺，也不必冷处理消失。</p></div>
+      <div class="tip"><div class="no">05</div><h3>不靠猜，也不查岗</h3><p>「跟谁呀」背后多半是不安。给一点透明感，同时温和地守住边界，关系会更松弛。</p></div>
+      <div class="tip"><div class="no">06</div><h3>吵架只谈这一件事</h3><p>别翻旧账、别上升到「你根本不爱我」。说清「这件事让我难受」，比讲道理更容易被听见。</p></div>
+    </div>
+  </section>
+
+  <!-- 历史 -->
+  <section class="section" aria-labelledby="hist-title">
+    <div class="section-head">
+      <h2 id="hist-title">最近贴过的消息</h2>
+      <div class="history-toolbar">
+        <button id="clearHistBtn" type="button">清空记录</button>
+      </div>
+    </div>
+    <div class="history-list" id="historyList"><div class="hist-empty">还没有记录哦，用完就会自动留在这里（只存在这台设备上）。</div></div>
+  </section>
+
+  <footer>言外之意 · 高情商回复手账 <span class="ver">v1.3</span> ｜ 所有内容在本机运算，不联网、不上传聊天记录 ｜ 话术只是参考，真诚永远是最好用的技巧 ♡</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="imgModal" hidden>
+  <button class="modal-close" id="modalClose" type="button" aria-label="关闭预览">✕</button>
+  <img id="modalImg" alt="聊天截图预览">
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STAGES = [
+    {id:'new', name:'刚认识'},
+    {id:'ambiguous', name:'暧昧中'},
+    {id:'hot', name:'已在一起'},
+    {id:'friction', name:'有点摩擦'}
+  ];
+  const STYLES = [
+    {id:'gentle', name:'温柔体贴'},
+    {id:'playful', name:'俏皮撩一点'},
+    {id:'sincere', name:'真诚直球'},
+    {id:'light', name:'轻松幽默'},
+    {id:'calm', name:'克制留白'}
+  ];
+  const LENS = [
+    {id:'short', name:'简短一句'},
+    {id:'mid', name:'适中自然'},
+    {id:'more', name:'多说两句'}
+  ];
+
+  const state = { stage:'ambiguous', style:'gentle', len:'mid', round:0, last:null, shots:[] };
+  const $ = s => document.querySelector(s);
+
+  /* ---------- 安卓 App 桥接（网页里自动忽略） ---------- */
+  const NATIVE = (window.AndroidBridge && window.AndroidBridge.getClipboard) ? window.AndroidBridge : null;
+  async function readClip(){
+    if(NATIVE) return NATIVE.getClipboard() || '';
+    return navigator.clipboard.readText();
+  }
+  async function writeClip(txt){
+    if(NATIVE){ NATIVE.setClipboard(String(txt)); return; }
+    await navigator.clipboard.writeText(txt);
+  }
+  function nativeOcr(dataUrl){
+    return new Promise((resolve, reject) => {
+      window.__ocrDone = txt => resolve(txt || '');
+      window.__ocrFail = msg => reject(new Error(msg || 'ocr fail'));
+      try{ NATIVE.ocr(dataUrl); }catch(e){ reject(e); }
+    });
+  }
+
+  /* ---------- 场景话术库 ----------
+     每个场景：id / name / keywords / intent / avoid / lines[style] = {empathy, push, space}
+     模板可用 {d}（对方提到的具体细节）、{t}（时间词）占位，无细节时自动回退。
+  */
+  const SCENES = [
+    {
+      id:'tired', name:'吐槽累 / 压力大',
+      keywords:['好累','累死','加班','太忙','压力','烦死了','好烦','崩溃','撑不住','好难','被骂','开会','熬夜','睡不着','头疼','感冒','生病','不舒服','难受'],
+      intent:'TA 要的不是解决方案，是有人心疼自己、站在自己这边',
+      avoid:'别上来就「早点睡」「多喝热水」，也别比谁更累',
+      lines:{
+        gentle:{empathy:'辛苦了…{t}才下班，确实狠',push:'今天咋回事，说来听听，我听着',space:'先歇会儿，不急着回我'},
+        playful:{empathy:'好家伙，{t}才放人，建议给你领导寄刀片',push:'那今晚必须吃顿好的，想吃啥报菜名',space:'去躺平吧，我随叫随到'},
+        sincere:{empathy:'{t}才下班，真的辛苦了',push:'别一个人扛着，说出来会好受点',space:'早点睡吧，工作做不完，你比工作重要'},
+        light:{empathy:'牛马九点下班，老板良心不痛吗',push:'心疼你三秒，然后想吃的赶紧报，我云买单',space:'快去歇着，别管我'},
+        calm:{empathy:'辛苦了，{t}确实有点晚',push:'想吐槽随时说',space:'先休息吧'}
+      }
+    },
+    {
+      id:'greet', name:'主动找你 / 问候',
+      keywords:['在吗','在干嘛','干嘛呢','吃了吗','早安','晚安','起床了','到家了吗','忙吗','干嘛呀','吃啥','吃的什么','今天怎么样'],
+      intent:'TA 是在想你了，或者想把今天的生活分你一点',
+      avoid:'别只回「在」「吃了」，也别一口气甩三个问题',
+      lines:{
+        gentle:{empathy:'在呢，正想你咋没动静呢',push:'今天咋样？有没有好好吃饭',space:'不忙，你想聊啥都行'},
+        playful:{empathy:'在！先坦白，是不是想我了',push:'巧了，我刚也在准备找你',space:'在线，接受一切调遣'},
+        sincere:{empathy:'在，看到你消息挺开心的',push:'最近咋样？想听你说说',space:'不忙，你慢慢说，我听着'},
+        light:{empathy:'在在在，本人已上线',push:'？今天太阳打西边出来的，居然主动找我',space:'嗯？有何贵干'},
+        calm:{empathy:'在',push:'咋了，说',space:'嗯，慢慢说'}
+      }
+    },
+    {
+      id:'invite', name:'邀约 / 想见面',
+      keywords:['有空吗','一起','出来','约','吃饭','看电影','散步','逛街','周末','去哪','要不要','一起吃','喝奶茶','见面','旅行','出游'],
+      intent:'TA 在给你递台阶，越具体的回应越让人安心',
+      avoid:'别用「都行」「再看吧」敷衍，答应了就别放鸽子',
+      lines:{
+        gentle:{empathy:'可以呀，正好我也想见你',push:'{t}我行，你定地方，我来配合',space:'可以，我先看下安排，晚点给你准信'},
+        playful:{empathy:'约我？批准，时间地点报来',push:'这顿必须安排，你负责选地方，我负责夸你',space:'让我查查档期…好了，是空的那种空'},
+        sincere:{empathy:'我挺想去的，你定时间',push:'定好了告诉我，我提前准备一下',space:'我先确认下安排，今晚回你'},
+        light:{empathy:'哇，主动约我，稀客啊，走起',push:'行，你带脑子我带胃口，就怕你后悔',space:'等我查查日程，大概率可以'},
+        calm:{empathy:'行呀',push:'{t}我有空，你定',space:'我看下安排再回你'}
+      }
+    },
+    {
+      id:'missing', name:'想你 / 夸你 / 暧昧升温',
+      keywords:['想你','好想','喜欢你','心动','可爱','好看','漂亮','帅','温柔','在想','想到你','梦见','抱抱','亲亲','爱你','味道','好香','特别','只对你'],
+      intent:'TA 在靠近你，也在偷偷确认你的心意',
+      avoid:'别用「哈哈」「谢谢」降温，也别一下子油腻过头',
+      lines:{
+        gentle:{empathy:'…这话突然的，心里一软',push:'那见面的时候，多待一会儿',space:'嗯，我记下了'},
+        playful:{empathy:'又来这套，我脸都红了',push:'想我就直说嘛，我又不会跑',space:'行，欠的抱抱记账上了'},
+        sincere:{empathy:'我也是，认真的那种',push:'这周五有空吗，想见你',space:'这话我收到了，不会当客套看'},
+        light:{empathy:'好家伙，直接拿捏我',push:'彼此彼此，我也偷偷想过你',space:'先存着，见面连本带利'},
+        calm:{empathy:'嗯，我也是',push:'哪天见一面？',space:'记着呢'}
+      }
+    },
+    {
+      id:'define', name:'试探关系 / 要确认',
+      keywords:['我们算什么','什么关系','你对我','到底怎么想','要不要在一起','喜欢我吗','认真吗','有没有把我当','谈恋爱','确定关系','承诺','未来'],
+      intent:'TA 在要一个明确态度，最怕被含糊地吊着',
+      avoid:'别打太极说「顺其自然」，没想好也要诚实说要时间',
+      lines:{
+        gentle:{empathy:'这个问题我想认真回你，不想敷衍',push:'在我心里你挺重要的，不想让你一直猜',space:'给我一两天把话理清楚，当面跟你说，好吗'},
+        playful:{empathy:'哟，突然查户口了',push:'这题我会：想跟你往下走的那种',space:'急啥，见面说更正式，周五行不'},
+        sincere:{empathy:'我问过自己好几遍，答案是认真的',push:'我不想吊着你，我喜欢你，想跟你在一起',space:'觉得我哪没做好就直说，我改'},
+        light:{empathy:'突然正经，搞得我有点紧张',push:'要不周五当面聊？这题值得认真答',space:'我不躲，给我点时间把话说稳'},
+        calm:{empathy:'这个问题，我想当面说',push:'我对你是认真的',space:'给我几天，我给你个不敷衍的答案'}
+      }
+    },
+    {
+      id:'cold', name:'冷淡 / 敷衍 / 已读不回',
+      keywords:['嗯','哦','哦哦','随便','都行','无所谓','好的','知道了','哈哈哈','忙','没空','没看到','回得慢','已读','不回','敷衍'],
+      intent:'可能真在忙，也可能在等你主动一点',
+      avoid:'别连发追问，也别阴阳怪气「哦，不理我了」',
+      lines:{
+        gentle:{empathy:'感觉你今天有点忙，先不打扰啦',push:'等你忙完再聊，我不急',space:'先忙你的，照顾好自己'},
+        playful:{empathy:'收到，高冷模式检测通过',push:'行吧行吧，我先去玩了，记得想我',space:'哼，晾着我是吧，记小本本上了'},
+        sincere:{empathy:'你要是在忙，直接说就行，我不会多想',push:'那先不打扰，晚点聊',space:'嗯，有空了找我'},
+        light:{empathy:'好，您忙，臣告退',push:'已读不回是吧，截图存了啊',space:'行，我先溜，回头找我算账'},
+        calm:{empathy:'嗯，先不打扰',push:'忙你的',space:'好'}
+      }
+    },
+    {
+      id:'jealous', name:'吃醋 / 闹别扭 / 不安',
+      keywords:['跟谁','和谁','在哪','怎么不回','是不是不理我','不太想理','想太多了','不在乎','不关心','凭什么','你和','区别对待','冷静一下','不开心','生气了','委屈','吃醋','前任','Ex'],
+      intent:'表面是追问，实际是安全感没接住，想要「我在你心里有位置」',
+      avoid:'别急着说「你想多了」，先安抚再解释',
+      lines:{
+        gentle:{empathy:'让你不安了，是我没顾及到，别自己憋着',push:'我把事情说清楚，也想让你安心',space:'在我这儿你不一样，这没啥好怀疑的'},
+        playful:{empathy:'这醋味儿，隔着屏幕都闻到了',push:'来，先抱一个，然后听我慢慢解释',space:'跟你说一百遍：我就稀罕你一个'},
+        sincere:{empathy:'你没做错什么，是我该早点说清楚',push:'以后我主动跟你说行程，不让你猜',space:'你的感受我在乎，不想让你一个人想'},
+        light:{empathy:'警告：本人已被醋坛子击中',push:'行，先哄：抱抱，然后你慢慢审',space:'冤枉啊大人，证据这就摆上来'},
+        calm:{empathy:'让你不舒服了，对不起',push:'我把情况说清楚，你别自己闷着',space:'别多想，我们聊聊'}
+      }
+    },
+    {
+      id:'fight', name:'吵架 / 被指责',
+      keywords:['你总是','你根本','太让我','失望','烦我','讨厌','受够了','算了','不想说','随便你','每次都','从来不','凭什么这样','分手吧','滚','别烦'],
+      intent:'TA 是真的受伤了，被听见比被说服更重要',
+      avoid:'别翻旧账、别冷暴力，也别为了赢说狠话',
+      lines:{
+        gentle:{empathy:'你说的我都听进去了，先别气坏自己',push:'这事我没做好，对不起，我想听你说完',space:'我不走，等你想聊了，我们好好说'},
+        playful:{empathy:'好，我收起嬉皮笑脸，认真听',push:'咱先别互相扎了好不好，我心疼',space:'我先道歉：对不起。剩下的慢慢说'},
+        sincere:{empathy:'这回是我没做好，让你委屈了',push:'我不想争对错，我更怕你难受',space:'你先缓缓，我一直在，没走'},
+        light:{empathy:'好，我闭嘴，你先说',push:'打住，再吵下去该伤心了，听你的',space:'行，这局你赢，事咱回头好好解决'},
+        calm:{empathy:'你说的我听见了',push:'先冷静下，但我不会走',space:'对不起'}
+      }
+    },
+    {
+      id:'apology', name:'对方道歉 / 想和好',
+      keywords:['对不起','抱歉','我错了','别生气','别不理我','原谅','和好','不该','以后不会','让你难过'],
+      intent:'TA 在递台阶，也想确认你们还行不行',
+      avoid:'别立刻说「没事」把委屈吞了，也别继续翻旧账',
+      lines:{
+        gentle:{empathy:'你肯说这些，我就没白等',push:'接受啦，就一个要求：下次别让我干等',space:'我也不是要你一直道歉，往前看吧'},
+        playful:{empathy:'嗯，态度端正，准了',push:'和解费：一顿火锅，不二价',space:'好啦，本次闹别扭作废'},
+        sincere:{empathy:'谢谢你认真说对不起，我听进去了',push:'我也有做得不好的地方，我们都改改',space:'我缓一小会儿，缓好了就没事，别担心'},
+        light:{empathy:'批准，赦免',push:'行，这次记账上，下不为例',space:'好啦，看在你这么诚恳的份上'},
+        calm:{empathy:'嗯，听到了',push:'好，翻篇',space:'缓一会儿就没事了'}
+      }
+    },
+    {
+      id:'share', name:'分享日常 / 发自拍 / 报喜',
+      keywords:['看我','拍的','今天去','吃了','打卡','好漂亮','好看吧','录取','通过','升职','拿到','获奖','哈哈','分享','这张','风景'],
+      intent:'TA 想把你拉进自己的小世界，想被「看见」',
+      avoid:'别只回「哈哈哈」「不错」，夸要夸到细节',
+      lines:{
+        gentle:{empathy:'这张真不错，{d}看着就舒服',push:'后来呢？我挺想听的',space:'多拍点给我看，我爱看'},
+        playful:{empathy:'哇这水平，隐藏的摄影师吧',push:'下次带上我呗，我负责拍你负责美',space:'存了，当我手机壁纸'},
+        sincere:{empathy:'看着你这么开心，我也跟着开心',push:'多讲讲呗，我想参与你的日常',space:'谢谢你第一时间想到发给我'},
+        light:{empathy:'就这水平？给满分不过分吧',push:'好家伙，随手一拍都能当壁纸',space:'下次约我当模特，学费后付'},
+        calm:{empathy:'拍得挺好',push:'后来呢',space:'替你开心'}
+      }
+    },
+    {
+      id:'boundary', name:'拒绝 / 划界限 / 想退一步',
+      keywords:['我不太想','不方便','算了吧','不用了','不打扰','我们还是朋友','别这样','我忙','先这样','不合适','别送','别来','不需要','不方便接'],
+      intent:'TA 在划界限或还没准备好，舒服地接住比追问更体面',
+      avoid:'别死缠着问「为什么」，也别委屈式质问',
+      lines:{
+        gentle:{empathy:'行，按你舒服的来，不勉强你',push:'没关系，我有数，你别有负担',space:'那先这样，你忙你的，有事随时找我'},
+        playful:{empathy:'收到，我分寸感很专业的',push:'好嘞，那我先撤，绝不硬凑',space:'懂，专业退场，头也不回（假的，会回头）'},
+        sincere:{empathy:'谢谢你直说，比让我猜好多了',push:'我尊重你的节奏，不给你压力',space:'嗯，知道了，我会照顾好自己'},
+        light:{empathy:'OK，边界收到，保证不越线',push:'行，那我先溜了，江湖再见',space:'收到，已老实'},
+        calm:{empathy:'好，明白了',push:'嗯，按你的节奏来',space:'行'}
+      }
+    },
+    {
+      id:'help', name:'求助 / 借钱 / 帮忙',
+      keywords:['帮个忙','能不能帮','借我','借点','转我','代付','帮我买','麻烦你','可不可以','一下下','有关系吗'],
+      intent:'先分清是小事搭把手还是涉及钱，暖心和边界都要有',
+      avoid:'别怕尴尬就糊里糊涂答应，也别上来就审问',
+      lines:{
+        gentle:{empathy:'别跟我客气，啥事你说',push:'小事儿包在我身上，你说咋办就咋办',space:'我先看看我的情况，晚点给你准话'},
+        playful:{empathy:'哦？轮到我出场了？',push:'先说事，风险太高我要收奶茶费的',space:'帮忙费先谈：一杯奶茶，童叟无欺'},
+        sincere:{empathy:'你肯开口找我，我挺高兴的',push:'先说具体啥事，能帮的我肯定帮',space:'钱的事我得看下情况，你先说数，别不好意思'},
+        light:{empathy:'来了来了，超人在线',push:'打住，先说清楚是借脑力还是借人民币',space:'小忙秒办，大忙开会讨论'},
+        calm:{empathy:'说，啥事',push:'我先确认下再回你',space:'具体说说'}
+      }
+    },
+    {
+      id:'checkin', name:'报备 / 问行踪',
+      keywords:['到家了','到家没','出门了','在路上了','跟朋友','一起吃','几点回','怎么还没','去哪了','和谁在一起'],
+      intent:'报备是给安全感，追问多半是惦记你',
+      avoid:'别嫌对方管得多，也别用「别问了」堵回去',
+      lines:{
+        gentle:{empathy:'到啦就好，路上累了吧',push:'玩得开心点，结束说一声就行',space:'知道啦，别一直盯着手机'},
+        playful:{empathy:'报备收到，表扬',push:'准了，但晚归要罚一杯奶茶',space:'定位已锁定：一个被我惦记的人'},
+        sincere:{empathy:'谢谢你跟我说一声，我踏实多了',push:'玩得开心，注意安全，等你消息',space:'好，别喝太多，早点回'},
+        light:{empathy:'收到，007 可以自由活动了',push:'行，去浪吧，别浪太晚',space:'准了，回来交开心报告'},
+        calm:{empathy:'嗯，知道了',push:'玩得开心',space:'好'}
+      }
+    },
+    {
+      id:'holiday', name:'节日 / 生日 / 祝福',
+      keywords:['生日快乐','新年好','新年快乐','情人节','纪念日','节日快乐','快乐呀','祝','恭喜','圣诞','跨年','元宵','中秋'],
+      intent:'TA 认真递了一份心意，想看你怎么接',
+      avoid:'别只回个表情包或「同乐」，也别群发腔',
+      lines:{
+        gentle:{empathy:'谢谢你还记得，心里暖暖的',push:'也祝你天天顺顺当当的',space:'改天一起好好过一下呀'},
+        playful:{empathy:'哇，专属祝福，含金量我懂',push:'那我回个更用心的：也祝你万事顺利呀',space:'回礼先欠着，我攒个大的'},
+        sincere:{empathy:'谢谢你，被记得的感觉真好',push:'也祝你想要的都慢慢实现',space:'这份心意我收好了'},
+        light:{empathy:'叮，心情值 +100',push:'比群发强多了，冲这句我也得回你个好的',space:'同乐，不过你这句我单独存了'},
+        calm:{empathy:'谢谢，也祝你顺利',push:'同乐',space:'收到了'}
+      }
+    },
+    {
+      id:'breakup', name:'分开 / 冷静 / 很重的决定',
+      keywords:['分开吧','分手','算了不打扰了','别联系了','我们不合适','到此为止','以后不用','删除','拉黑','冷静一段时间'],
+      intent:'TA 在做很重的决定，先稳住自己比急着挽回重要',
+      avoid:'别刷屏、别情绪勒索、别深夜发小作文',
+      lines:{
+        gentle:{empathy:'好，我听到了，给你空间',push:'我不闹，但你照顾好自己',space:'想清楚了跟我说一声，我都在'},
+        playful:{empathy:'这玩笑不好笑，我知道你是认真的',push:'…我尊重你的决定',space:'嗯，我不纠缠，体面点'},
+        sincere:{empathy:'虽然难受，但我尊重你',push:'你要是愿意说原因，我会认真听完',space:'我不打扰了，愿你被好好对待'},
+        light:{empathy:'好，这次不抖机灵了，尊重你',push:'…行，祝好',space:'我退了，保重'},
+        calm:{empathy:'好，我尊重',push:'知道了，祝好',space:'嗯'}
+      }
+    },
+    {
+      id:'praise_you', name:'被调侃 / 开玩笑',
+      keywords:['哈哈','笑死','笨','傻','逗','皮','整活','开玩笑','摸鱼','摆烂','社死','破防','绝了'],
+      intent:'TA 在跟你玩、试探你们的默契',
+      avoid:'别一本正经解释，也别贬低自己讨好',
+      lines:{
+        gentle:{empathy:'哈哈哈被你说中了，有点丢人',push:'行行行，你厉害，这局我认',space:'跟你这样闹着挺舒服的'},
+        playful:{empathy:'笑死，你这张嘴真欠',push:'好，记上了，下局赢回来',space:'哟，胆子肥了啊，敢调侃我'},
+        sincere:{empathy:'哈哈，被你逗笑了',push:'跟你这样有一搭没一搭的，挺舒服',space:'随便你咋说，我不生气'},
+        light:{empathy:'哈哈哈救命，嘴替啊你是',push:'反击！你上次那个表情包我可还存着',space:'绝了，我竟无言以对'},
+        calm:{empathy:'哈哈，服了',push:'行，你说得都对',space:'嗯，被你说中了'}
+      }
+    }
+  ];
+
+  const FALLBACK = {
+    name:'日常闲聊',
+    intent:'TA 想跟你多聊几句，接住内容、轻轻追问就好',
+    avoid:'别只回「哦」「哈哈」，也别突然上价值',
+    lines:{
+      gentle:{empathy:'嗯嗯，在听，后来呢',push:'这也挺有意思的，多讲点',space:'你想聊啥都行，我接得住'},
+      playful:{empathy:'哦？信息量有点大啊',push:'等等，我怎么感觉你要憋大事',space:'小板凳已搬好，主讲人请开始'},
+      sincere:{empathy:'嗯，我认真看着呢',push:'再多说点，我想更了解你',space:'挺好呀，后面呢'},
+      light:{empathy:'收到，已加入今日快乐源泉',push:'然后呢然后呢，别停',space:'好家伙，这瓜保熟吗'},
+      calm:{empathy:'嗯，后来呢',push:'挺好，接着说',space:'嗯嗯'}
+    }
+  };
+
+  const ACTION = {
+    tired:{
+      judge:'TA 现在要的是被心疼，不是解决方案；先接住情绪，再给一个具体的小照顾。',
+      timing:'10 分钟内回比较好，别隔夜',
+      next:['先从上面 3 条里挑一句共情的发过去，别急着讲道理','今晚睡前再补一句轻关心，比如「今天早点睡，明天会轻松点」','明天主动问一句「今天好点没」，把关心接上，别只热一次'],
+      dont:['别说「谁不累啊」「早点睡就好了」','别借机讲道理或比谁更辛苦']
+    },
+    greet:{
+      judge:'TA 主动来找你，是在把日常分你一份；接住这份主动，再回抛一个具体话题。',
+      timing:'看到就回，忙就直说晚点聊，别故意晾着',
+      next:['回一句有温度的招呼 + 一个反问，把话题接下去','聊到 3～5 轮时，顺势约个具体的事（吃饭 / 散步 / 喝奶茶）','结束聊天时主动说「明天再聊」，给下一次留个钩子'],
+      dont:['别只回「在」「嗯」把天聊死','别聊到一半突然消失，让对方干等']
+    },
+    invite:{
+      judge:'TA 在给你递台阶，回应越具体越让人安心；别用「都行」把球踢回去。',
+      timing:'尽量当轮就给出明确态度，别拖到第二天',
+      next:['先给肯定答复，再给具体时间或地点（哪怕只定一半）','主动补一句「我来订位置 / 查路线」，接住这份邀约','见面当天提前 1～2 小时确认一次，别临时放鸽子'],
+      dont:['别说「再看吧」「都行」「随便」','别答应了又临时改期']
+    },
+    missing:{
+      judge:'TA 在向你靠近、确认你也一样；回一句有回应的，比谦虚更动人。',
+      timing:'当下就回，热度别放凉',
+      next:['用同等的温度回一句，别用「谢谢」降温','顺势升一级：约一次见面，或定下下次聊天的时间','之后主动制造一次小关心或小惊喜，把心动落地'],
+      dont:['别用「哈哈」「谢谢」把气氛降温','别一下子太油腻，真诚比套路管用']
+    },
+    define:{
+      judge:'TA 要一个明确态度，最怕被吊着；诚实 + 明确比漂亮话重要。',
+      timing:'当天内认真回，别拖成冷战',
+      next:['先肯定 TA 问出口的勇气，再给出你的真实想法','想继续 → 给出下一步（约见面聊 / 明确关系）；没想好 → 诚实说需要时间，并给个期限','尽量约当面聊，比文字更能传递诚意'],
+      dont:['别打太极、别用「顺其自然」糊弄','别用玩笑回避，会让对方更没安全感']
+    },
+    cold:{
+      judge:'TA 可能在忙，也可能在等你多主动一点；先给台阶，别急着质问。',
+      timing:'等 30 分钟到几小时再回，别秒连发',
+      next:['回一句轻的、不施压的（从候选里挑一条）','接下来 1～2 天保持正常节奏，别追发','如果持续冷淡好几天，找个轻松的时机直接问一句「最近还好吗」'],
+      dont:['别连发消息、别阴阳怪气','别立刻发小作文质问「你是不是不想理我」']
+    },
+    jealous:{
+      judge:'表面在追问，其实是安全感没被接住；先安抚情绪，再解释事实。',
+      timing:'尽快回，别让对方一个人想很久',
+      next:['先接住情绪，比如「让你不安了，是我没顾到」','再给事实 + 一个让对方安心的具体动作（报备行程、介绍认识）','事后主动做一件小事补安全感，比如主动说今天去哪、和谁'],
+      dont:['别说「你想多了」「你太敏感」','别急着自证清白而反问对方']
+    },
+    fight:{
+      judge:'TA 是真被伤到了；先承认感受，比讲道理有用得多。',
+      timing:'先冷静 20～30 分钟，但别消失超过几小时',
+      next:['先回一句承接情绪的话，不辩解','等双方缓下来，约个时间把这件事说清楚（只谈这一件）','和好后主动做一件修补关系的小事，比如带杯奶茶'],
+      dont:['别翻旧账、别冷暴力失联','别为了赢而说狠话，也别一味卑微讨好']
+    },
+    apology:{
+      judge:'TA 在递台阶，愿意接就温和接住，但别把自己的委屈吞掉。',
+      timing:'当下就回，别拿捏太久',
+      next:['先接受歉意，再说出你的感受和期望','提一个具体的小约定，避免下次再发生','给彼此一个自然的过渡，别立刻翻篇装没事'],
+      dont:['别立刻说「没事」把委屈咽下去','别趁机继续翻旧账']
+    },
+    share:{
+      judge:'TA 想把你拉进自己的小世界，最想听到的是「你真的看见了我」。',
+      timing:'看到就回，夸得具体一点',
+      next:['夸到细节（具体到照片或事情的某个点）','追问一句「后来呢」，让对方愿意继续说','顺手记下 TA 的喜好，之后用得上'],
+      dont:['别只回「哈哈哈」「不错哦」','别把话题抢回自己身上']
+    },
+    boundary:{
+      judge:'TA 在表达边界，体面接住比追问「为什么」更好。',
+      timing:'当下回应，不纠缠',
+      next:['先表示理解、不勉强','退半步，保持正常节奏，别立刻频繁联系','过几天再看情况，用轻松的话题自然恢复联系'],
+      dont:['别追问「为什么」「是不是我做错了什么」','别死缠烂打或情绪化质问']
+    },
+    help:{
+      judge:'先分清是小事搭把手还是涉及钱；暖心要有，边界也要有。',
+      timing:'先问清楚再答，别秒答应也别秒拒',
+      next:['先问具体是什么事、要多少、什么时候要','能力范围内就爽快答应；超出范围就坦白说明，并给个替代方案','涉及钱：留个字据或约定还款时间，别不好意思'],
+      dont:['别因为怕尴尬就稀里糊涂答应','别一上来就审问对方']
+    },
+    checkin:{
+      judge:'报备是给安全感，追问是惦记；回得具体一点最让人安心。',
+      timing:'及时回，别让对方等',
+      next:['回一句具体行程 + 一句惦记','主动说「结束跟你说一声」，给对方确定感','中途发一条轻松的更新，别让对方干等'],
+      dont:['别用「别问了」堵回去','别嫌对方管得多']
+    },
+    holiday:{
+      judge:'TA 在认真递心意，回得有温度就好，不必华丽。',
+      timing:'当天回，别隔天',
+      next:['先谢谢对方记得，再回一句真诚的祝福','顺势提一个见面或一起过的小提议','有条件的话补一个小礼物或小红包，让心意落地'],
+      dont:['别只回一个表情包或「同乐同乐」','别用群发语气']
+    },
+    breakup:{
+      judge:'这是很重的时刻，先稳住自己，别急着挽回或讲道理。',
+      timing:'先给彼此一点空间，24 小时后再看要不要联系',
+      next:['先回一句体面的、不纠缠的话','给自己 1～2 天冷静期，想清楚是挽留还是尊重','要挽留就约一次当面聊；如果接受，就体面告别'],
+      dont:['别刷屏、别情绪勒索','别在深夜发小作文']
+    },
+    praise_you:{
+      judge:'TA 在轻松互动、试探默契，接住梗再轻轻回一下最自在。',
+      timing:'当下回，节奏轻快',
+      next:['顺着梗接一句，别太较真','轻轻反击或自嘲一下，保持来回','聊得开心时顺势抛个新话题'],
+      dont:['别一本正经地解释','别为了好笑而贬低自己']
+    },
+    default:{
+      judge:'TA 愿意把这一刻分享给你，接住内容再轻轻问一句，天就聊活了。',
+      timing:'按你平时的节奏回就好',
+      next:['回一句有具体内容的回应，别只发表情','用「后来呢」「然后呢」把话接下去','聊到有共鸣时，顺势约个具体的事'],
+      dont:['别只回「哦」「哈哈」','别突然上价值或长篇大论']
+    }
+  };
+
+  const KIND = [
+    {key:'empathy', title:'先接住情绪'},
+    {key:'push', title:'轻轻推进一点'},
+    {key:'space', title:'留有余地'}
+  ];
+
+  /* ---------- 细节提取 ---------- */
+  const TIME_WORDS = ['今天','明天','后天','周末','这周末','下周','晚上','中午','早上','上午','下午','今晚','刚才','刚刚','这两天','最近','上次','九点','八点','十点','七点','六点','周五','周六','周日','放假'];
+  const DETAIL_WORDS = ['加班','吃饭','火锅','奶茶','咖啡','电影','散步','逛街','开会','被骂','考试','面试','旅行','出差','做饭','打游戏','生病','感冒','下雨','堵车','KTV','健身','上课','项目','老板','同事','朋友','猫','狗','照片','生日','礼物'];
+  function pickDetail(text){
+    const found = DETAIL_WORDS.filter(w => text.includes(w));
+    if(found.length) return found[0];
+    const t = TIME_WORDS.find(w => text.includes(w));
+    return t || '';
+  }
+  function pickTime(text){
+    return TIME_WORDS.find(w => text.includes(w)) || '这会儿';
+  }
+  const EXTRAS = [
+    '（补充一句：我说真的）',
+    '（好了不啰嗦了，看你发挥）',
+    '（打这段字手机都发烫了）',
+    '（其实想说的不止这些）',
+    '（先这样，你回我了再聊）',
+    '（有点紧张，你回慢点也没事）'
+  ];
+
+  function fill(tpl, text, len, idx){
+    const d = pickDetail(text);
+    const t = pickTime(text);
+    let out = tpl;
+    if(d){
+      out = out.replace(/\{d\}/g, d);
+    } else {
+      // 没有可回填的具体词时，去掉整个含 {d} 的分句，避免语句生硬
+      out = out.split(/(?<=[，。！？～…])/).filter(part => !part.includes('{d}')).join('');
+      out = out.replace(/\{d\}/g, '');
+    }
+    out = out.replace(/\{t\}/g, t);
+    out = out.replace(/^，|^。/, '').replace(/，{2,}/g, '，');
+    if(len === 'short'){
+      const m = out.match(/^[^。！？～]*[。！？～]+/);
+      out = m ? m[0] : out;
+    } else if(len === 'more'){
+      const extra = EXTRAS[(state.round + text.length + (idx || 0) * 2) % EXTRAS.length];
+      out = out + ' ' + extra;
+    }
+    return out.trim();
+  }
+  function detectScene(text){
+    if(text.length <= 7 && /^(嗯|哦|噢|好|好的|知道了|随便|都行|无所谓|忙|没空|嗯嗯|哦哦|哈哈哈)[呀啊呢啦。！？\s]*$/.test(text)){
+      return SCENES.find(s => s.id === 'cold');
+    }
+    let best = null, bestScore = 0;
+    for(const s of SCENES){
+      let score = 0;
+      for(const k of s.keywords){
+        if(text.includes(k.trim())) score += k.length >= 2 ? 3 : 1;
+      }
+      if(score > bestScore){ bestScore = score; best = s; }
+    }
+    return bestScore >= 2 ? best || FALLBACK : FALLBACK;
+  }
+
+  /* ---------- 渲染控件 ---------- */
+  function renderChips(containerId, list, key, sage){
+    const el = document.getElementById(containerId);
+    el.innerHTML = list.map(o => `<button type="button" class="chip${sage?' sage':''}" data-val="${o.id}" aria-pressed="${state[key]===o.id}">${o.name}</button>`).join('');
+    el.addEventListener('click', e => {
+      const btn = e.target.closest('.chip'); if(!btn) return;
+      state[key] = btn.dataset.val;
+      el.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
+      if(state.last) generate();
+    });
+  }
+  renderChips('stageChips', STAGES, 'stage', true);
+  renderChips('styleChips', STYLES, 'style', false);
+  renderChips('lenChips', LENS, 'len', true);
+
+  const EXAMPLES = [
+    '今天加班到九点，好累啊……',
+    '在干嘛呀？怎么半天没回我消息',
+    '周末有空吗，要不要一起吃个饭？',
+    '你最近是不是不太想理我了？',
+    '我们到底算什么关系呀？',
+    '看我新拍的照片，好看吗😊',
+    '对不起嘛，刚才是我语气不好',
+    '算了，我可能想太多了，不打扰你了'
+  ];
+  $('#examples').innerHTML = EXAMPLES.map(t => `<button type="button" class="ex-chip">${t}</button>`).join('');
+  $('#examples').addEventListener('click', e => {
+    const b = e.target.closest('.ex-chip'); if(!b) return;
+    $('#msg').value = b.textContent;
+    updateDetect(); generate();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* ---------- 交互 ---------- */
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._timer); toast._timer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+  /* 截图读出来是「对方：… / 我：…」的聊天记录，真正要回的是对方最后一句 */
+  function focusText(raw){
+    const lines = String(raw).split(/\n+/).map(s => s.trim()).filter(Boolean);
+    let last = '', count = 0;
+    for(const l of lines){
+      const m = l.match(/^对方\s*[：:]\s*(.+)$/);
+      if(m && m[1].trim()){ last = m[1].trim(); count++; }
+    }
+    return { text: last || raw, count };
+  }
+
+  function updateDetect(){
+    const raw = $('#msg').value.trim();
+    $('#charCount').textContent = raw.length + ' 字';
+    const bar = $('#detectBar');
+    if(!raw){
+      bar.classList.add('empty');
+      $('#detectText').textContent = '输入后会自动识别这句话的场景和潜台词，再给你挑合适的说法～';
+      return null;
+    }
+    bar.classList.remove('empty');
+    const f = focusText(raw);
+    const s = detectScene(f.text);
+    const prefix = f.count > 1 ? `长截图里读到 ${f.count} 条对方的消息，重点看最后一句 ｜ ` : '';
+    $('#detectText').innerHTML = `${prefix}识别到：<strong>${s.name}</strong> ｜ 潜台词：${s.intent}`;
+    return s;
+  }
+  $('#msg').addEventListener('input', updateDetect);
+  $('#clearBtn').addEventListener('click', () => {
+    $('#msg').value = ''; state.last = null; state.round = 0; updateDetect();
+    $('#resultArea').innerHTML = `<div class="empty-state"><div class="quote" aria-hidden="true">“</div><h3>先贴一句话或一张截图过来吧</h3><p>会给你 3 条不同侧重的候选：接住情绪、轻轻推进、留有余地，还会附上为什么这么回～</p></div>`;
+  });
+  $('#pasteBtn').addEventListener('click', async () => {
+    try{
+      const text = await readClip();
+      if(!text){ toast('剪贴板是空的哦'); return; }
+      $('#msg').value = text; updateDetect(); toast('粘贴好啦～');
+    }catch(err){
+      $('#msg').focus();
+      toast('浏览器没给剪贴板权限，按 Ctrl+V 粘贴就好啦');
+    }
+  });
+
+  /* ---------- 聊天截图上传 ---------- */
+  const MAX_SHOTS = 4;
+  const ASK_TEXT = '这是我刚截的聊天记录，帮我读一下里面的内容，然后告诉我下一步应该怎么办～';
+
+  function readDataUrl(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read'));
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 浏览器里用 canvas 压一下尺寸；App 里不走 canvas（WebView 上偶尔会画出黑图），原图直接交给原生识字
+  function shrinkInCanvas(raw){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('img'));
+      img.onload = () => {
+        try{
+          const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          if(!iw || !ih) return reject(new Error('size'));
+          // 长截图不缩：整张缩完字就糊了，留给识字时按块处理
+          if(ih > iw * 2.2) return reject(new Error('long'));
+          const max = 1600;
+          const scale = Math.min(1, max / Math.max(iw, ih));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(iw * scale));
+          c.height = Math.max(1, Math.round(ih * scale));
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          // 整张图纯黑 = 根本没画上（WebView 的老毛病），退回原图
+          let dark = true;
+          for(let gy = 1; gy <= 4 && dark; gy++){
+            for(let gx = 1; gx <= 4; gx++){
+              const d = ctx.getImageData(Math.floor(c.width * gx / 5), Math.floor(c.height * gy / 5), 1, 1).data;
+              if(d[0] || d[1] || d[2]){ dark = false; break; }
+            }
+          }
+          if(dark) return reject(new Error('blank'));
+          resolve(c.toDataURL('image/jpeg', 0.86));
+        }catch(e){ reject(e); }
+      };
+      img.src = raw;
+    });
+  }
+
+  async function compressShot(file){
+    const raw = await readDataUrl(file);
+    if(!raw) throw new Error('read');
+    if(NATIVE) return raw;
+    try{ return await shrinkInCanvas(raw); }catch(e){ return raw; }
+  }
+
+  async function addShots(files){
+    const imgs = Array.from(files || []).filter(f => f && f.type && f.type.startsWith('image/'));
+    if(!imgs.length) return;
+    let added = 0;
+    for(const f of imgs){
+      if(state.shots.length >= MAX_SHOTS){ toast('最多 4 张就够啦，先把它们读完吧～'); break; }
+      try{
+        const dataUrl = await compressShot(f);
+        state.shots.push({ id:'s' + Date.now() + Math.random().toString(36).slice(2,6), dataUrl });
+        added++;
+      }catch(e){ /* 损坏的图跳过 */ }
+    }
+    if(added){ renderShots(); toast(added > 1 ? `收到 ${added} 张截图啦～` : '截图收到啦～'); }
+    else if(imgs.length) toast('这张图读不出来，换一张试试～');
+  }
+
+  function renderShots(){
+    const has = state.shots.length > 0;
+    $('#shotList').innerHTML = state.shots.map((s,i) => `
+      <div class="shot-item" data-view="${i}" title="点击放大查看">
+        <img src="${s.dataUrl}" alt="聊天截图 ${i+1}">
+        <span class="s-idx">${i+1}</span>
+        <button type="button" class="shot-del" data-del="${i}" aria-label="删除第 ${i+1} 张截图">✕</button>
+      </div>`).join('');
+    $('#shotActions').hidden = !has;
+    $('#shotTitle').textContent = has ? '＋ 再添加一张截图' : '上传聊天截图';
+    $('#shotSub').textContent = has
+      ? (NATIVE ? `已选 ${state.shots.length} / ${MAX_SHOTS} 张 · 点这里再选几张` : `已选 ${state.shots.length} / ${MAX_SHOTS} 张 · 点这里、拖进来或 Ctrl+V 粘贴`)
+      : (NATIVE ? '点这里从相册选图，可一次选多张' : '点这里选图 · 拖进来 · 或直接 Ctrl+V 粘贴截图');
+    if(!has) $('#shotGuide').hidden = true;
+  }
+
+  $('#shotList').addEventListener('click', e => {
+    const del = e.target.closest('[data-del]');
+    if(del){ e.stopPropagation(); state.shots.splice(Number(del.dataset.del), 1); renderShots(); return; }
+    const item = e.target.closest('[data-view]');
+    if(item){
+      const s = state.shots[Number(item.dataset.view)];
+      if(s){ $('#modalImg').src = s.dataUrl; $('#imgModal').hidden = false; }
+    }
+  });
+  $('#modalClose').addEventListener('click', () => { $('#imgModal').hidden = true; });
+  $('#imgModal').addEventListener('click', e => { if(e.target === $('#imgModal')) $('#imgModal').hidden = true; });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') $('#imgModal').hidden = true; });
+
+  const drop = $('#shotDrop');
+  drop.addEventListener('click', () => $('#shotInput').click());
+  drop.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#shotInput').click(); } });
+  $('#shotInput').addEventListener('change', e => { addShots(e.target.files); e.target.value = ''; });
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', e => { if(e.dataTransfer && e.dataTransfer.files) addShots(e.dataTransfer.files); });
+  document.addEventListener('paste', e => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if(!items) return;
+    const files = [];
+    for(const it of items){ if(it.type && it.type.startsWith('image/')){ const f = it.getAsFile(); if(f) files.push(f); } }
+    if(files.length){ e.preventDefault(); addShots(files); }
+  });
+
+  /* 浏览器自带识字：长截图也分块识别，不然整张缩完字就糊了 */
+  async function detectTiled(img, TD){
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if(!iw || !ih) return [];
+    const scale = Math.min(1, 1440 / iw);
+    const tileH = 1400, overlap = 120;
+    const detector = new TD();
+    const out = [];
+    for(let y = 0; y < ih; y += tileH - overlap){
+      const h = Math.min(tileH, ih - y);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(iw * scale));
+      c.height = Math.max(1, Math.round(h * scale));
+      c.getContext('2d').drawImage(img, 0, y, iw, h, 0, 0, c.width, c.height);
+      const blocks = await detector.detect(c);
+      for(const b of (blocks || [])){
+        const t = (b.rawText || '').trim();
+        if(!t) continue;
+        const norm = t.replace(/\s+/g, '');
+        if(out.slice(-16).some(o => o.replace(/\s+/g, '') === norm)) continue;
+        out.push(t);
+      }
+      if(y + h >= ih) break;
+    }
+    return out;
+  }
+
+  $('#shotClearBtn').addEventListener('click', () => { state.shots = []; renderShots(); toast('截图清空啦～'); });
+
+  $('#ocrBtn').addEventListener('click', async () => {
+    if(!state.shots.length) return;
+    const btn = $('#ocrBtn');
+    const TD = window.TextDetector;
+    const hasNative = !!(NATIVE && typeof NATIVE.ocr === 'function');
+    let failMsg = '';
+    if(hasNative || typeof TD === 'function'){
+      try{
+        btn.disabled = true;
+        btn.textContent = '🔍 正在识别…';
+        const chunks = [];
+        for(const s of state.shots){
+          if(hasNative){
+            const raw = await nativeOcr(s.dataUrl);
+            let txt = raw || '';
+            try{
+              const arr = JSON.parse(raw);
+              if(Array.isArray(arr)){
+                txt = arr.map(o => o.s ? (o.s + '：' + String(o.t).replace(/\s*\n\s*/g, ' ')) : String(o.t)).join('\n');
+              }
+            }catch(e){}
+            if(txt && txt.trim()) chunks.push(txt.trim());
+          } else {
+            const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = s.dataUrl; });
+            const lines = await detectTiled(img, TD);
+            if(lines.length) chunks.push(lines.join('\n'));
+          }
+        }
+        if(!chunks.length){ failMsg = 'empty'; throw new Error('empty'); }
+        $('#shotGuide').hidden = true;
+        $('#msg').value = chunks.join('\n');
+        updateDetect();
+        generate(false);
+        toast('读出来啦～有识别错的地方可以手动改一下哦');
+        return;
+      }catch(err){ failMsg = failMsg || (err && err.message) || 'fail'; }
+      finally{ btn.disabled = false; btn.textContent = '🔍 一键读取截图文字'; }
+    }
+
+    // 没成：展开引导，把原因也写清楚
+    $('#shotGuide').hidden = false;
+    const head = $('#guideHead'), errBox = $('#guideErr');
+    if(hasNative){
+      head.textContent = failMsg === 'empty' ? '这张图里没读到文字' : '识字出了点问题';
+      errBox.hidden = false;
+      errBox.textContent = '原因：' + (failMsg === 'empty' ? '图里没识别到字，可能是太糊、太暗或裁得太小' : failMsg);
+    } else {
+      head.textContent = '这个浏览器暂时做不了离线中文识字';
+      errBox.hidden = true;
+    }
+    $('#shotGuide').scrollIntoView({ block:'nearest', behavior:'smooth' });
+    toast(hasNative ? '没读出字来，看看下面的办法～' : '这个浏览器不支持离线识字，看看下面的两条办法～');
+  });
+
+  $('#copyAskBtn').addEventListener('click', async () => {
+    try{ await writeClip(ASK_TEXT); }
+    catch(err){
+      const ta = document.createElement('textarea'); ta.value = ASK_TEXT;
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      ta.remove();
+    }
+    toast('话术复制好啦～回到对话粘贴截图 + 这句话就行');
+  });
+
+  renderShots();
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function shortText(s){ return s.length > 38 ? s.slice(0,38) + '…' : s; }
+
+  function generate(isReroll){
+    const raw = $('#msg').value.trim();
+    if(!raw){ toast('先把对方发来的话贴进来呀～'); $('#msg').focus(); return; }
+    const text = focusText(raw).text;
+    if(isReroll) state.round++;
+    else state.round = 0;
+    const scene = detectScene(text);
+    const stage = STAGES.find(s => s.id === state.stage);
+    const style = STYLES.find(s => s.id === state.style);
+    const pool = (scene.lines[state.style] || scene.lines.gentle);
+    const replies = KIND.map((k,i) => fill(pool[k.key], text, state.len, i));
+    const stageNote = {
+      new:'刚认识阶段，分寸轻一点、给对方留出舒服的空间',
+      ambiguous:'暧昧阶段，接住心意的同时留一点可进可退的余温',
+      hot:'已在一起，可以更直接地表达在乎和偏爱',
+      friction:'有摩擦时，先稳住情绪、不急着争对错'
+    }[state.stage];
+    const act = ACTION[scene.id] || ACTION.default;
+    const stageTip = {
+      new:'刚认识，节奏放慢一点，先聊熟再约见面。',
+      ambiguous:'暧昧中，可以稍微升温，但别一次把底牌打完。',
+      hot:'已经在一起，可以更直接地表达在乎和偏爱。',
+      friction:'有摩擦，先稳住情绪，别急着争对错。'
+    }[state.stage];
+
+    $('#resultArea').innerHTML = `
+      <div class="result-meta">
+        <span class="tag">${scene.name}</span>
+        <span class="tag neutral">${stage.name}</span>
+        <span class="tag sage">${style.name}</span>
+      </div>
+      <div class="insight"><span class="label">✦ TA 这句话背后，可能想要的是</span><p>${esc(scene.intent)}</p></div>
+      <div class="next-card">
+        <div class="next-head">
+          <span class="next-badge">👉 下一步怎么办</span>
+          <span class="next-timing">⏱ ${esc(act.timing)}</span>
+        </div>
+        <p class="next-judge"><b>局势：</b>${esc(act.judge)}</p>
+        <p class="next-stage">${esc(stageTip)}</p>
+        <ol class="next-steps">
+          ${act.next.map((s,i) => `<li><span class="n">${i+1}</span><span>${esc(s)}</span></li>`).join('')}
+        </ol>
+        <div class="next-dont"><b>✋ 先别做：</b>${esc(act.dont.join('；'))}</div>
+      </div>
+      ${replies.map((r,i) => `
+        <div class="reply">
+          <div class="reply-top"><span class="reply-kind"><span class="num">${i+1}</span>${KIND[i].title}</span></div>
+          <p class="reply-text">${esc(r)}</p>
+          <div class="reply-foot">
+            <button type="button" class="copy-btn" data-copy="${i}">📋 复制这句</button>
+            <button type="button" class="explain-btn" data-exp="${i}">为什么这么回 ▾</button>
+          </div>
+          <div class="explain" id="exp-${i}" hidden>
+            <b>思路：</b>${KIND[i].title === '先接住情绪' ? '先让对方感觉被听见，而不是被敷衍或说教' : KIND[i].title === '轻轻推进一点' ? '给对话一个温柔的落点，把话题或关系往前挪一小步' : '不逼对方立刻表态，既保住体面也留了后路'}；${stageNote}。<br>
+            <span class="warn"><b>避雷：</b>${esc(scene.avoid)}</span>
+          </div>
+        </div>`).join('')}
+      <div class="avoid"><strong>⚠ 这类消息最容易踩的坑：</strong>${esc(scene.avoid)}</div>
+    `;
+
+    $('#resultArea').querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const txt = replies[Number(btn.dataset.copy)];
+        try{ await writeClip(txt); }
+        catch(err){
+          const ta = document.createElement('textarea'); ta.value = txt;
+          document.body.appendChild(ta); ta.select();
+          try{ document.execCommand('copy'); }catch(e){}
+          ta.remove();
+        }
+        btn.classList.add('done'); btn.textContent = '✓ 已复制';
+        toast('复制好啦，直接粘贴过去就行～');
+        setTimeout(() => { btn.classList.remove('done'); btn.textContent = '📋 复制这句'; }, 1800);
+      });
+    });
+    $('#resultArea').querySelectorAll('[data-exp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById('exp-' + btn.dataset.exp);
+        box.hidden = !box.hidden;
+        btn.textContent = box.hidden ? '为什么这么回 ▾' : '收起解析 ▴';
+      });
+    });
+
+    const record = { time:Date.now(), input:text, scene:scene.name, stage:stage.name, style:style.name, replies };
+    state.last = record;
+    saveHistory(record);
+  }
+  $('#genBtn').addEventListener('click', () => generate(false));
+  $('#rerollBtn').addEventListener('click', () => {
+    const idx = STYLES.findIndex(s => s.id === state.style);
+    state.style = STYLES[(idx + 1 + state.round) % STYLES.length].id;
+    renderChips('styleChips', STYLES, 'style', false);
+    generate(true);
+    toast('换了个语气再给你试试～');
+  });
+
+  /* ---------- 历史 ---------- */
+  const HK = 'eq_reply_history_v1';
+  function loadHistory(){ try{ return JSON.parse(localStorage.getItem(HK) || '[]'); }catch(e){ return []; } }
+  function saveHistory(rec){
+    const list = loadHistory().filter(r => r.input !== rec.input || r.style !== rec.style);
+    list.unshift(rec);
+    try{ localStorage.setItem(HK, JSON.stringify(list.slice(0,20))); }catch(e){}
+    renderHistory();
+  }
+  function renderHistory(){
+    const list = loadHistory();
+    const el = $('#historyList');
+    if(!list.length){ el.innerHTML = '<div class="hist-empty">还没有记录哦，用完就会自动留在这里（只存在这台设备上）。</div>'; return; }
+    el.innerHTML = list.map((r,i) => `
+      <div class="hist-item">
+        <div class="h-main" data-idx="${i}" title="点击回填到输入框">
+          <div class="h-quote">${esc(shortText(r.input))}</div>
+          <div class="h-meta">${esc(r.scene)} · ${esc(r.stage)} · ${esc(r.style)} ｜ ${new Date(r.time).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+        </div>
+        <button type="button" class="hist-del" data-del="${i}" aria-label="删除这条记录">✕</button>
+      </div>`).join('');
+    el.querySelectorAll('[data-idx]').forEach(d => d.addEventListener('click', () => {
+      const r = list[Number(d.dataset.idx)];
+      $('#msg').value = r.input; updateDetect();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }));
+    el.querySelectorAll('[data-del]').forEach(d => d.addEventListener('click', () => {
+      list.splice(Number(d.dataset.del),1);
+      try{ localStorage.setItem(HK, JSON.stringify(list)); }catch(e){}
+      renderHistory();
+    }));
+  }
+  $('#clearHistBtn').addEventListener('click', () => {
+    try{ localStorage.removeItem(HK); }catch(e){}
+    renderHistory(); toast('记录清空啦～');
+  });
+  renderHistory();
+})();
+</script>
+</body>
+</html>

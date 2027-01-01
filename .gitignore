@@ -1,0 +1,24 @@
+# 构建产物
+build/
+.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# 本地环境
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 签名文件与密码（绝对不要提交）
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 临时文件
+.shots/
+node_modules/
